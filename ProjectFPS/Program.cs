@@ -3,8 +3,20 @@ using ProjectFPS;
 using System.Diagnostics;
 
 
+/*test map
+Map map = new Map();
+map.ShowMap();
+Console.Write(map.IsWall(0,0));
+Console.Write(map.IsWall(16, 16));
+Console.Write(map.IsWall(5, 5));
+Console.Write(map.IsWall(-1, 3));
+Console.Write(map.IsWall(100, 100));
+
+*/
+
 Renderer screentest = new Renderer(Console.WindowWidth,Console.WindowHeight);// by matching the width and height to the window it removes flickering
 Stopwatch sw = new Stopwatch();
+Map map = new Map();
 
 sw.Start();
 Console.CursorVisible = false;
@@ -23,8 +35,13 @@ while (true)
     }
 
     screentest.Clear();
+
+
+
     screentest.FpsCounter(fps);
     screentest.DrawScreen();
 
     //each loop is a frame
 }
+
+

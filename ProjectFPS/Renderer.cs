@@ -19,12 +19,14 @@ namespace ProjectFPS
 {
     public class Renderer
     {
-        public int width, height;
+        //variables
+        private readonly int width, height;
         private char [] pixels;
+
+        //Constructors
         public Renderer()
         {
             // this is just a default
-
             width = 120;
             height = 30; 
             pixels = new char[ResolutionCalc()];
@@ -33,12 +35,23 @@ namespace ProjectFPS
         public Renderer(int w, int h)
         {
             // this is custom resolutions
-
             width = w; 
             height = h; 
             pixels = new char[ResolutionCalc()];
         }
 
+        //getters
+        public int GetWidth()
+        {
+            return width;
+        }
+
+        public int GetHeight()
+        {
+            return height;
+        }
+        
+        
         public int ResolutionCalc()
         {
             int size = width * height;
