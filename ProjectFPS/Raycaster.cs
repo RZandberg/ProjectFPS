@@ -103,7 +103,7 @@ namespace ProjectFPS
 
                 char shade = ' ';
 
-                //loop for blank upper area
+                //loop for blank upper area/ ceiling
                 for (int j = 0; j < gap; j++)
                 {
                     render.ChangeAt(i, j, ' ');
@@ -128,13 +128,13 @@ namespace ProjectFPS
                 }
 
                 //loop for shaded wall
-                for (int j = (int)gap; j < wall; j++)
+                for (int j = (int)gap; j < ((int)gap + (int)wall); j++)
                 {
                     render.ChangeAt(i, j, shade);
                 }
 
                 //loop for blank lower area
-                for (int j = (int)gap + (int)wall; j < gap; j++)
+                for (int j = (int)gap + (int)wall; j < wallHeight; j++)
                 {
                     render.ChangeAt(i, j, '.'); // using . for floor
                 }

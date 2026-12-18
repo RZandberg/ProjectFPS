@@ -30,6 +30,35 @@ int fps=0;
 while (true)
 {
     deltatime = sw.Elapsed.TotalSeconds;
+    
+
+
+
+    if (Console.KeyAvailable)
+    {
+        ConsoleKey key = Console.ReadKey(true).Key;
+
+        switch (key)
+        {
+            case ConsoleKey.W:
+                player.MoveForward(0.2);
+                break;
+            case ConsoleKey.S:
+                player.MoveBackward(0.2);
+                break;
+           case ConsoleKey.Q:
+                player.LookLeft(0.2);
+                break;
+            case ConsoleKey.E:
+                player.LookRight(0.2);
+                break;
+
+
+        }
+    }
+
+
+    
     sw.Restart();// restarting after saving deltatime starts the timer immediately for the next frame
 
     if (deltatime > 0 )
