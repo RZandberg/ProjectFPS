@@ -14,9 +14,12 @@ Console.Write(map.IsWall(100, 100));
 
 */
 
-Renderer screentest = new Renderer(Console.WindowWidth,Console.WindowHeight);// by matching the width and height to the window it removes flickering
+Renderer render = new Renderer(Console.WindowWidth,Console.WindowHeight);// by matching the width and height to the window it removes flickering
 Stopwatch sw = new Stopwatch();
 Map map = new Map();
+Player player = new Player(map);
+Raycaster ray = new Raycaster(player,map,render);
+
 
 sw.Start();
 Console.CursorVisible = false;
@@ -34,12 +37,13 @@ while (true)
         fps =(int)Math.Round(1.0 / deltatime);
     }
 
-    screentest.Clear();
+    render.Clear();
 
 
+    ray.DrawColumn();
 
-    screentest.FpsCounter(fps);
-    screentest.DrawScreen();
+    render.FpsCounter(fps);
+    render.DrawScreen();
 
     //each loop is a frame
 }
