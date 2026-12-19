@@ -138,7 +138,7 @@ namespace ProjectFPS
                 {
                    
 
-                    render.ChangeAt(i, j, shade[index]); // using █ for floor
+                    render.ChangeAt(i, j, '█'); // using █ for floor
                 }
 
                 column += angleInc;//next angle
