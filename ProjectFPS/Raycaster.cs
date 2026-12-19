@@ -40,7 +40,7 @@ namespace ProjectFPS
         //other
         public double GetDistance(double fromAngle) // return distance from a wall
         {
-            //Im going to use the physics formula d = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+            //Im going to use the pythagoras formula d = sqrt((x2 - x1)^2 + (y2 - y1)^2)
             // x1 y1 is the player
             //x2 y2  is the point on the wall
 
@@ -92,7 +92,7 @@ namespace ProjectFPS
             double angleInc = FOV / sceneWidth; // this creates a increment value to the next angle
             double wallHeight = render.GetHeight();
             double wall = 0; 
-            
+            string shade = "░▒▓█", ramp = " ▁▂▃▄▅▆▇█",ramp2 = "████▀▀▀▀ ";
 
             for (int i =0; i< sceneWidth; i++)// so it loops for every column in render
             {
@@ -104,33 +104,41 @@ namespace ProjectFPS
                 wall = wallHeight/distance; // so the wall shrinks the further away it is
                 double gap = (wallHeight - wall)/2; // this is the space needed above and below the wall to center it
 
-                string shade = "█▓▒░";
-
-
                 //loop for blank upper area/ ceiling
                 for (int j = 0; j < gap; j++)
                 {
                     render.ChangeAt(i, j, ' ');
                 }
+                int index = (int)Math.Min(Math.Round((1 - gap % 1 ) * 8), 8);
+                render.ChangeAt(i, (int)gap, ramp[index]);
 
-                
                 // choose a shade based on distance
-               
-                int index = (int)((distance / 16)*(shade.Length-1));
+
+                index = (int)((distance / 16)*(shade.Length-1));
                 index = Math.Min(index, shade.Length - 1);
                 
 
                 //loop for shaded wall
-                for (int j = (int)gap; j < (int)(gap + wall); j++)
+                for (int j = (int)gap+1; j < (int)(gap + wall); j++)
                 {
-                    render.ChangeAt(i, j, shade[index]);
+                    render.ChangeAt(i, j, '█');
                 }
 
                 //loop for blank lower area
                 //the lower area is the floor, we can try to shade it aswell
-                for (int j = (int)(gap + wall); j < wallHeight; j++)
+                index = (int)Math.Min(Math.Round((1 - (gap + wall) % 1) * 8), 8);
+                render.ChangeAt(i, (int)(gap + wall), ramp[index]);
+                render.ChangeAt(i, (int)(gap + wall)-1, ramp2[index]);
+
+                //i want the floor the be shaded depending on the players position
+                
+
+
+                for (int j = (int)(gap + wall)+1; j < wallHeight; j++)
                 {
-                    render.ChangeAt(i, j, '.'); // using . for floor
+                   
+
+                    render.ChangeAt(i, j, shade[index]); // using █ for floor
                 }
 
                 column += angleInc;//next angle

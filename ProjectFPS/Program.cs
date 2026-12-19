@@ -24,6 +24,7 @@ Raycaster ray = new Raycaster(player,map,render);
 
 sw.Start();
 Console.CursorVisible = false;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 double deltatime;
 int fps=0;
