@@ -10,11 +10,12 @@ I've always enjoyed making video games and I have always been fascinated by them
 ---
 ### Currently it looks like this
 (2026/12/19)
-<img width="1917" height="995" alt="capture_20261219_233516" src="https://github.com/user-attachments/assets/38c37343-661d-4159-893f-ecd1765e81c8" />
-
+<img width="700" alt="capture_20261219_233516" src="https://github.com/user-attachments/assets/38c37343-661d-4159-893f-ecd1765e81c8" />
+<details>
+<summary>Earlier progress</summary>
 (2026/12/18)
-<img width="1112" height="588" alt="capture_20261219_010012" src="https://github.com/user-attachments/assets/8ba84bd0-53f3-40a0-8dd8-8ac4d111e0cb" />
-
+<img width="700" alt="capture_20261219_010012" src="https://github.com/user-attachments/assets/8ba84bd0-53f3-40a0-8dd8-8ac4d111e0cb" />
+</details>
 ---
 ### How to run it for yourself
 
