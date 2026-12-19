@@ -98,10 +98,14 @@ namespace ProjectFPS
             {
                 double distance = (GetDistance(column)); //calculate it once per column
 
+                //Convert ray distance to true forward distance
+                distance = Math.Cos(column-player.GetAngle()) * distance;
+
                 wall = wallHeight/distance; // so the wall shrinks the further away it is
                 double gap = (wallHeight - wall)/2; // this is the space needed above and below the wall to center it
 
-                char shade = ' ';
+                string shade = "█▓▒░";
+
 
                 //loop for blank upper area/ ceiling
                 for (int j = 0; j < gap; j++)
@@ -109,32 +113,22 @@ namespace ProjectFPS
                     render.ChangeAt(i, j, ' ');
                 }
 
+                
                 // choose a shade based on distance
-                if (distance <= 4)
-                {
-                    shade = '█';
-                }
-                else if (distance > 4 && distance <= 8)
-                {
-                    shade = '▓';
-                }
-                else if (distance > 8 && distance <= 12)
-                {
-                    shade = '▒';
-                }
-                else if (distance > 12 && distance <= 16)
-                {
-                    shade = '░';
-                }
+               
+                int index = (int)((distance / 16)*(shade.Length-1));
+                index = Math.Min(index, shade.Length - 1);
+                
 
                 //loop for shaded wall
-                for (int j = (int)gap; j < ((int)gap + (int)wall); j++)
+                for (int j = (int)gap; j < (int)(gap + wall); j++)
                 {
-                    render.ChangeAt(i, j, shade);
+                    render.ChangeAt(i, j, shade[index]);
                 }
 
                 //loop for blank lower area
-                for (int j = (int)gap + (int)wall; j < wallHeight; j++)
+                //the lower area is the floor, we can try to shade it aswell
+                for (int j = (int)(gap + wall); j < wallHeight; j++)
                 {
                     render.ChangeAt(i, j, '.'); // using . for floor
                 }

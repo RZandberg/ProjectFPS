@@ -13,6 +13,7 @@ Console.Write(map.IsWall(-1, 3));
 Console.Write(map.IsWall(100, 100));
 
 */
+Console.ReadKey(true);
 
 Renderer render = new Renderer(Console.WindowWidth,Console.WindowHeight);// by matching the width and height to the window it removes flickering
 Stopwatch sw = new Stopwatch();
@@ -31,8 +32,6 @@ while (true)
 {
     deltatime = sw.Elapsed.TotalSeconds;
     
-
-
 
     if (Console.KeyAvailable)
     {
