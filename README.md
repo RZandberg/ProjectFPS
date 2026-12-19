@@ -69,7 +69,7 @@ The edges were jagged and visibility was bad. I also encountered an issue where 
 
 This was caused due to the ray traveling further when at an angle compared to straight ahead of the player. 
 
-<img width="400" alt="Fisheye_Fix_Logic" src="https://github.com/user-attachments/assets/0cc1e4eb-27e4-4006-8f8e-31ae5f29c379" />
+<img width="700" alt="Fisheye_Fix_Logic" src="https://github.com/user-attachments/assets/0cc1e4eb-27e4-4006-8f8e-31ae5f29c379" />
 
 As shown in the picture the solution is to multiply the distance with Cos(Ray angle - Player angle). 
 
@@ -80,7 +80,7 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 ```
 The downside of these steps is that I can't use the other shades(░▒▓█) to show the distance as the steps are only solid. So I am currently trying to use the shades as lighting and keeping the walls solid. I tried shading the floor around the player but removed it since it looked bad. But while trying it I learned how floor casting works:
 
-<img width="400" alt="Floorcasting" src="https://github.com/user-attachments/assets/1f4adc63-0dac-43b0-8855-11dd023c5e53" />
+<img width="700" alt="Floorcasting" src="https://github.com/user-attachments/assets/1f4adc63-0dac-43b0-8855-11dd023c5e53" />
 
 Using the eye height of the player(C) it is possible to calculate a certain point on the floor. This is useful since the floor is not an actual object. So tan θ = HeightOfPlayer / Distance. The height of the player remains constant and the distance changes depending on the input. I also learned that the distance isn't linear: rows near the horizon jump a lot (20, 10, 6.7…), while rows near the bottom of the screen barely change. The further away, the more floor distance each row covers.
 
